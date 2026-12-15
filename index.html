@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>برنامج المسابقات الاحترافي — نافذتان</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--gold:#f5c542;--gold2:#ffdf8a;--bg:#0b0f1e;--panel:#141b33;--panel2:#1b2447;--text:#fff8e6;--muted:#c9c2a8;--green:#22c55e;--red:#ef4444;--blue:#38bdf8}
+html,body{margin:0;min-height:100%}
+body{font-family:"Segoe UI",Tahoma,Arial,sans-serif;color:var(--text);min-height:100dvh;overflow-x:hidden;background:radial-gradient(900px 500px at 50% -10%,rgba(245,197,66,.28),transparent 60%),radial-gradient(700px 500px at 90% 110%,rgba(56,189,248,.16),transparent 60%),radial-gradient(700px 500px at 10% 110%,rgba(168,85,247,.16),transparent 60%),linear-gradient(180deg,#0d1330,#070a18 70%)}
+.wrap{max-width:980px;margin:0 auto;padding:18px 14px 42px;position:relative;z-index:1}
+body.display .wrap{max-width:1400px;padding:2.5vh 3vw}
+.marquee{display:flex;justify-content:center;gap:10px;margin:6px 0 2px;flex-wrap:wrap}
+.bulb{width:11px;height:11px;border-radius:50%;background:var(--gold);box-shadow:0 0 14px var(--gold);animation:blink 1.1s infinite alternate}
+.bulb:nth-child(even){animation-delay:.55s;background:#fff2c4}
+@keyframes blink{from{opacity:.35;transform:scale(.82)}to{opacity:1;transform:scale(1.12)}}
+h1.logo{text-align:center;font-size:clamp(36px,8vw,66px);margin:8px 0 2px;line-height:1.15;font-weight:900;background:linear-gradient(180deg,#fff7d6,#f5c542 55%,#b97f10);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 18px rgba(245,197,66,.35))}
+body.display h1.logo{font-size:clamp(44px,7vw,96px)}
+.tagline{text-align:center;color:var(--muted);margin:0 0 18px;font-size:clamp(14px,3.4vw,19px)}
+.card{background:linear-gradient(180deg,rgba(27,36,71,.96),rgba(17,23,46,.97));border:2px solid rgba(245,197,66,.55);border-radius:24px;padding:22px 18px;box-shadow:0 24px 60px rgba(0,0,0,.55)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.grid2{grid-template-columns:1fr}}
+label{display:block;font-weight:800;margin:14px 2px 8px;color:var(--gold2)}
+input,select{width:100%;padding:13px 14px;border-radius:14px;border:2px solid rgba(245,197,66,.4);background:#0d1330;color:var(--text);font-size:17px;font-family:inherit}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{flex:1;padding:12px;border-radius:14px;border:2px solid rgba(245,197,66,.4);background:#0d1330;color:var(--text);font-size:16px;font-weight:800;cursor:pointer;font-family:inherit}
+.seg button.sel{background:linear-gradient(180deg,#ffdf8a,#f5c542);color:#3a2703;border-color:var(--gold)}
+.btn{padding:14px 18px;border:none;border-radius:16px;font-size:17px;font-weight:900;cursor:pointer;font-family:inherit;background:linear-gradient(180deg,#ffdf8a,#f5c542);color:#3a2703;box-shadow:0 10px 26px rgba(245,197,66,.35);transition:transform .12s}
+.btn:active{transform:scale(.97)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.blue{background:linear-gradient(180deg,#7dd3fc,#0284c7);color:#fff}
+.btn.green{background:linear-gradient(180deg,#86efac,#16a34a);color:#fff}
+.btn.red{background:linear-gradient(180deg,#fca5a5,#dc2626);color:#fff}
+.btn.ghost{background:transparent;color:var(--gold2);border:2px solid rgba(245,197,66,.55);box-shadow:none}
+.btnrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.btnrow .btn{flex:1;min-width:140px}
+.scoreboard{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:stretch;margin-bottom:14px}
+.team{background:linear-gradient(180deg,var(--panel2),var(--panel));border:2px solid rgba(245,197,66,.35);border-radius:20px;padding:14px;text-align:center;position:relative}
+.team.turn{border-color:var(--gold);box-shadow:0 0 0 2px rgba(245,197,66,.35),0 14px 34px rgba(0,0,0,.45)}
+.tname{font-weight:900;font-size:clamp(17px,4vw,26px)}
+body.display .tname{font-size:clamp(26px,4vw,48px)}
+.tscore{font-size:clamp(36px,9vw,58px);font-weight:900;color:var(--gold);line-height:1.1}
+body.display .tscore{font-size:clamp(54px,8vw,110px)}
+.turn-tag{display:none;background:var(--gold);color:#3a2703;font-weight:900;border-radius:999px;padding:3px 12px;font-size:13px}
+.team.turn .turn-tag{display:inline-block}
+.vs{align-self:center;text-align:center;font-weight:900;color:var(--muted)}
+.meta{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-weight:800;margin:8px 2px;flex-wrap:wrap}
+body.display .meta{font-size:clamp(18px,2.6vw,30px)}
+.progress{height:10px;background:#0d1330;border-radius:999px;overflow:hidden;border:1px solid rgba(245,197,66,.35)}
+.progress div{height:100%;background:linear-gradient(90deg,#b97f10,var(--gold),#ffdf8a);transition:width .4s}
+.timer-row{display:flex;align-items:center;gap:14px;margin:16px 0}
+.timer-num{font-size:44px;font-weight:900;min-width:76px;text-align:center;color:var(--gold)}
+body.display .timer-num{font-size:clamp(56px,7vw,96px);min-width:120px}
+.timer-num.danger{color:var(--red);animation:pulse .5s infinite alternate}
+@keyframes pulse{from{transform:scale(1)}to{transform:scale(1.12)}}
+.timer-bar{flex:1;height:16px;background:#0d1330;border-radius:999px;overflow:hidden;border:1px solid rgba(245,197,66,.35)}
+.timer-bar div{height:100%;background:linear-gradient(90deg,var(--green),var(--gold));transition:width .25s linear}
+.qcard{background:linear-gradient(180deg,rgba(27,36,71,.97),rgba(17,23,46,.98));border:2px solid rgba(245,197,66,.65);border-radius:24px;padding:26px 20px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.qcat{display:inline-block;background:rgba(245,197,66,.16);color:var(--gold2);border:1px solid rgba(245,197,66,.5);padding:4px 14px;border-radius:999px;font-weight:800}
+.qtext{font-size:clamp(24px,5.6vw,40px);font-weight:900;line-height:1.55;margin:14px 0 4px}
+body.display .qtext{font-size:clamp(36px,5.2vw,72px)}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+@media(max-width:640px){.answers{grid-template-columns:1fr}}
+.answer{padding:18px;border-radius:18px;border:2px solid rgba(245,197,66,.45);background:linear-gradient(180deg,#1e2952,#131b3a);color:var(--text);font-size:clamp(18px,4.4vw,24px);font-weight:800;cursor:pointer;font-family:inherit;text-align:right;transition:transform .12s,background .2s}
+body.display .answer{font-size:clamp(26px,3.6vw,46px);padding:28px;cursor:default}
+.answer .letter{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:var(--gold);color:#3a2703;margin-left:10px;font-weight:900}
+.answer:hover{transform:translateY(-2px)}
+.answer.presenter-correct{outline:3px dashed var(--green);outline-offset:3px}
+.answer.correct{background:linear-gradient(180deg,#22c55e,#15803d);border-color:#86efac;color:#fff}
+.answer.wrong{background:linear-gradient(180deg,#ef4444,#991b1b);border-color:#fca5a5;color:#fff;animation:shake .4s}
+.answer.hidden-opt{opacity:.18;pointer-events:none}
+.answer:disabled{cursor:default}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(6px)}75%{transform:translateX(-6px)}}
+.lifelines{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.life{flex:1;min-width:130px;padding:12px;border-radius:16px;border:2px solid rgba(56,189,248,.55);background:rgba(2,132,199,.18);color:#e0f2fe;font-weight:900;cursor:pointer;font-family:inherit;font-size:15px}
+.life:disabled{opacity:.35;cursor:not-allowed}
+.feedback{text-align:center;font-size:clamp(19px,4.6vw,28px);font-weight:900;min-height:38px;margin:16px 0 0}
+body.display .feedback{font-size:clamp(28px,4vw,52px)}
+.trophy{font-size:clamp(80px,18vw,150px);text-align:center;animation:bounce 1s infinite alternate}
+@keyframes bounce{from{transform:translateY(0)}to{transform:translateY(-14px)}}
+.winner{text-align:center;font-size:clamp(34px,8vw,64px);font-weight:900;color:var(--gold)}
+.final-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+@media(max-width:560px){.final-grid{grid-template-columns:1fr}}
+.hidden{display:none!important}
+.modebar{display:flex;gap:10px;justify-content:center;margin-bottom:16px;flex-wrap:wrap}
+.modebar .btn{flex:0 1 auto}
+.status{text-align:center;color:var(--muted);font-weight:700;margin-top:12px}
+.points-tools{display:grid;grid-template-columns:1fr 120px;gap:10px;align-items:end}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:50}
+.waiting{text-align:center;padding:8vh 10px}
+.waiting .big{font-size:clamp(40px,9vw,90px);font-weight:900;color:var(--gold)}
+</style>
+</head>
+<body>
+<canvas id="confetti"></canvas>
+<div class="wrap">
+  <div class="marquee" id="marquee"></div>
+  <h1 class="logo">🏆 برنامج المسابقات</h1>
+  <p class="tagline" id="subtitle">النسخة الاحترافية — نافذة تحكم للمقدم + نافذة عرض للجمهور</p>
+
+  <!-- CONTROL / PLAY -->
+  <main id="controlView">
+    <div class="modebar">
+      <button class="btn" id="modeTwoBtn">🖥️ وضع النافذتين</button>
+      <button class="btn ghost" id="modeSingleBtn">🎮 وضع اللعب الفردي</button>
+      <button class="btn blue" id="openDisplayBtn">📺 فتح نافذة العرض</button>
+    </div>
+
+    <section class="card" id="setupCard">
+      <div class="grid2">
+        <div><label>اسم الفريق الأول</label><input id="team1Name" value="الفريق الأول" maxlength="30"></div>
+        <div><label>اسم الفريق الثاني</label><input id="team2Name" value="الفريق الثاني" maxlength="30"></div>
+      </div>
+      <label>التصنيف</label>
+      <select id="category">
+        <option value="all">كل التصنيفات</option>
+        <option value="general">معلومات عامة</option>
+        <option value="religion">دين</option>
+        <option value="sport">رياضة</option>
+        <option value="science">علوم</option>
+        <option value="history">تاريخ</option>
+      </select>
+      <label>عدد الأسئلة</label>
+      <div class="seg" id="countSeg"><button data-v="5">5</button><button data-v="10" class="sel">10</button><button data-v="15">15</button></div>
+      <label>وقت كل سؤال</label>
+      <div class="seg" id="timeSeg"><button data-v="15">15 ثانية</button><button data-v="30" class="sel">30 ثانية</button><button data-v="60">60 ثانية</button></div>
+      <div class="btnrow"><button class="btn green" id="startBtn">▶️ ابدأ</button></div>
+      <p class="status" id="syncStatus">افتح نافذة العرض على الشاشة الكبيرة، وتحكم من هنا.</p>
+    </section>
+
+    <section id="controlGame" class="hidden">
+      <div id="controlStage"></div>
+      <div class="card" style="margin-top:16px">
+        <h3 style="margin:0 0 6px;color:var(--gold2)">🎛️ تحكم المقدم</h3>
+        <div class="btnrow">
+          <button class="btn blue" id="showBtn">👁️ إظهار السؤال</button>
+          <button class="btn green" id="revealBtn">✅ إظهار الإجابة</button>
+          <button class="btn" id="nextBtn">⏭️ السؤال التالي</button>
+          <button class="btn red" id="resetBtn">🔄 إعادة</button>
+        </div>
+        <div class="lifelines">
+          <button class="life" id="lifeFifty">✂️ حذف إجابتين 50/50</button>
+          <button class="life" id="lifeTime">⏰ وقت إضافي +15</button>
+          <button class="life" id="lifeSwap">🔄 تبديل السؤال</button>
+        </div>
+        <div class="points-tools">
+          <div><label>الفريق</label><select id="pointsTeam"></select></div>
+          <div><label>النقاط</label><input id="pointsAmount" type="number" value="100" min="10" step="10"></div>
+        </div>
+        <div class="btnrow">
+          <button class="btn green" id="addPointsBtn">➕ منح نقاط</button>
+          <button class="btn red" id="subPointsBtn">➖ خصم نقاط</button>
+        </div>
+        <p class="status">الإجابة الصحيحة مميزة للمقدم بإطار أخضر متقطع. اضغط إجابة الفريق لتسجيلها ومنح نقاط السرعة.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- DISPLAY -->
+  <main id="displayView" class="hidden"><div id="displayStage"></div></main>
+</div>
+
+<script>
+"use strict";
+const CATS={general:"معلومات عامة",religion:"دين",sport:"رياضة",science:"علوم",history:"تاريخ"};
+const BANK=[
+ // معلومات عامة
+ {cat:"general",q:"ما هي عاصمة تونس؟",a:["تونس","صفاقس","سوسة","بنزرت"],c:0},
+ {cat:"general",q:"كم عدد أيام السنة الكبيسة؟",a:["365","366","364","360"],c:1},
+ {cat:"general",q:"ما هو أكبر محيط في العالم؟",a:["الأطلسي","الهندي","الهادئ","المتجمد الشمالي"],c:2},
+ {cat:"general",q:"كم عدد ألوان قوس قزح؟",a:["5","6","8","7"],c:3},
+ {cat:"general",q:"ما هي عملة اليابان؟",a:["اليوان","الين","الوون","الروبية"],c:1},
+ {cat:"general",q:"ما هي أطول سلسلة جبال في العالم؟",a:["الهيمالايا","الألب","الأنديز","الأطلس"],c:2},
+ {cat:"general",q:"كم عدد قارات العالم؟",a:["5","6","7","8"],c:2},
+ {cat:"general",q:"ما هي أكبر دولة في العالم من حيث المساحة؟",a:["كندا","الصين","أمريكا","روسيا"],c:3},
+ // دين
+ {cat:"religion",q:"كم عدد سور القرآن الكريم؟",a:["110","114","120","99"],c:1},
+ {cat:"religion",q:"ما هي أطول سورة في القرآن؟",a:["آل عمران","النساء","البقرة","المائدة"],c:2},
+ {cat:"religion",q:"في أي شهر يصوم المسلمون؟",a:["شعبان","رمضان","محرم","ذو الحجة"],c:1},
+ {cat:"religion",q:"كم عدد أركان الإسلام؟",a:["4","5","6","7"],c:1},
+ {cat:"religion",q:"من هو أول الخلفاء الراشدين؟",a:["عمر بن الخطاب","عثمان بن عفان","أبو بكر الصديق","علي بن أبي طالب"],c:2},
+ {cat:"religion",q:"ما هي أول سورة نزلت في القرآن؟",a:["الفاتحة","العلق","المدثر","يس"],c:1},
+ {cat:"religion",q:"كم عدد أجزاء القرآن الكريم؟",a:["20","25","30","40"],c:2},
+ {cat:"religion",q:"ما هي السورة التي تُسمى قلب القرآن؟",a:["الرحمن","يس","الكهف","الملك"],c:1},
+ // رياضة
+ {cat:"sport",q:"كم عدد لاعبي فريق كرة القدم داخل الملعب؟",a:["9","10","11","12"],c:2},
+ {cat:"sport",q:"كل كم سنة تُقام كأس العالم لكرة القدم؟",a:["سنتان","3 سنوات","4 سنوات","5 سنوات"],c:2},
+ {cat:"sport",q:"في أي رياضة تُستخدم كلمة «ضربة قاضية»؟",a:["التنس","الملاكمة","السباحة","الغولف"],c:1},
+ {cat:"sport",q:"كم مدة مباراة كرة القدم الأصلية؟",a:["80 دقيقة","90 دقيقة","100 دقيقة","120 دقيقة"],c:1},
+ {cat:"sport",q:"ما هي الرياضة الأكثر شعبية في العالم؟",a:["كرة السلة","التنس","كرة القدم","الكريكيت"],c:2},
+ {cat:"sport",q:"كم عدد الحلقات في شعار الألعاب الأولمبية؟",a:["4","5","6","7"],c:1},
+ {cat:"sport",q:"في أي لعبة يُسجَّل الهدف في سلة؟",a:["كرة اليد","الكرة الطائرة","كرة السلة","الهوكي"],c:2},
+ {cat:"sport",q:"كم طول سباق الماراثون تقريبًا؟",a:["26 كم","32 كم","42 كم","50 كم"],c:2},
+ // علوم
+ {cat:"science",q:"ما هو الرمز الكيميائي للماء؟",a:["CO2","H2O","O2","NaCl"],c:1},
+ {cat:"science",q:"ما هو أقرب كوكب إلى الشمس؟",a:["الزهرة","الأرض","عطارد","المريخ"],c:2},
+ {cat:"science",q:"كم عدد عظام جسم الإنسان البالغ تقريبًا؟",a:["106","206","306","406"],c:1},
+ {cat:"science",q:"ما الغاز الذي نتنفسه لنعيش؟",a:["ثاني أكسيد الكربون","النيتروجين","الأكسجين","الهيدروجين"],c:2},
+ {cat:"science",q:"ما هي وحدة قياس القوة؟",a:["الجول","النيوتن","الواط","الأمبير"],c:1},
+ {cat:"science",q:"ما هو أكبر كوكب في المجموعة الشمسية؟",a:["زحل","نبتون","المشتري","الأرض"],c:2},
+ {cat:"science",q:"عند أي درجة حرارة يغلي الماء عند سطح البحر؟",a:["90°","95°","100°","120°"],c:2},
+ {cat:"science",q:"ما هو العضو المسؤول عن ضخ الدم؟",a:["الكبد","الرئتان","القلب","الكليتان"],c:2},
+ // تاريخ
+ {cat:"history",q:"في أي سنة استقلت تونس عن فرنسا؟",a:["1954","1956","1957","1960"],c:1},
+ {cat:"history",q:"من بنى أهرامات الجيزة؟",a:["الرومان","الفراعنة","الإغريق","الفرس"],c:1},
+ {cat:"history",q:"في أي عام انتهت الحرب العالمية الثانية؟",a:["1943","1944","1945","1947"],c:2},
+ {cat:"history",q:"من هو أول من وصل إلى القمر؟",a:["يوري غاغارين","نيل أرمسترونغ","باز ألدرين","مايكل كولينز"],c:1},
+ {cat:"history",q:"ما هي أقدم حضارة في بلاد الرافدين؟",a:["البابلية","الآشورية","السومرية","الأكدية"],c:2},
+ {cat:"history",q:"في أي قرن عاش ابن خلدون؟",a:["12","13","14","15"],c:2},
+ {cat:"history",q:"من قائد المسلمين في معركة حطين؟",a:["خالد بن الوليد","صلاح الدين الأيوبي","طارق بن زياد","عمرو بن العاص"],c:1},
+ {cat:"history",q:"في أي سنة هبط الإنسان على القمر أول مرة؟",a:["1965","1969","1971","1975"],c:1}
+];
+const $=id=>document.getElementById(id);
+const LETTERS=["أ","ب","ج","د"];
+const IS_DISPLAY=location.hash==="#display";
+let mode="two"; // two | single
+let settings={count:10,time:30};
+let pool=[],spares=[],timerInt=null,lastConfettiKey="";
+
+function defaultState(){return{phase:"setup",teams:[{name:"الفريق الأول",score:0,correct:0,answered:0,life:{fifty:true,time:true,swap:true}},{name:"الفريق الثاني",score:0,correct:0,answered:0,life:{fifty:true,time:true,swap:true}}],idx:0,total:0,turn:0,duration:30,remaining:30,q:null,shown:false,revealed:false,selected:-1,hidden:[],message:"",pointsEarned:0,ts:Date.now()};}
+let S=defaultState();
+
+/* ---------- sync ---------- */
+let bc=null;
+try{bc=new BroadcastChannel("quiz-pro");}catch(e){}
+function broadcast(){
+  S.ts=Date.now();
+  const payload=JSON.stringify(S);
+  try{localStorage.setItem("quizProState",payload);}catch(e){}
+  if(bc){try{bc.postMessage({type:"state",state:S});}catch(e){}}
+}
+if(IS_DISPLAY){
+  document.body.classList.add("display");
+  $("controlView").classList.add("hidden");
+  $("displayView").classList.remove("hidden");
+  $("subtitle").textContent="شاشة العرض — للجمهور والبروجكتور";
+  try{const saved=localStorage.getItem("quizProState");if(saved)S=JSON.parse(saved);}catch(e){}
+  if(bc){
+    bc.onmessage=e=>{
+      if(e.data&&e.data.type==="state"){S=e.data.state;renderDisplay();}
+    };
+    try{bc.postMessage({type:"request"});}catch(e){}
+  }
+  window.addEventListener("storage",e=>{
+    if(e.key==="quizProState"&&e.newValue){try{S=JSON.parse(e.newValue);renderDisplay();}catch(err){}}
+  });
+}else if(bc){
+  bc.onmessage=e=>{
+    if(e.data&&e.data.type==="request"){broadcast();$("syncStatus").textContent="✅ نافذة العرض متصلة ومتزامنة.";}
+  };
+}
+
+/* ---------- helpers ---------- */
+function shuffle(a){const x=a.slice();for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]];}return x;}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function segInit(id,key){const el=$(id);if(!el)return;el.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{el.querySelectorAll("button").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");settings[key]=parseInt(b.dataset.v,10);}));}
+segInit("countSeg","count");segInit("timeSeg","time");
+(function bulbs(){const m=$("marquee");for(let i=0;i<18;i++){const d=document.createElement("span");d.className="bulb";m.appendChild(d);}})();
+
+function makeQuestion(raw){
+  const opts=shuffle(raw.a.map((t,i)=>({t,ok:i===raw.c})));
+  return{cat:raw.cat,text:raw.q,options:opts.map(o=>o.t),correct:opts.findIndex(o=>o.ok)};
+}
+
+/* ---------- game flow (control) ---------- */
+function startGame(){
+  const n1=($("team1Name").value||"").trim()||"الفريق الأول";
+  const n2=($("team2Name").value||"").trim()||"الفريق الثاني";
+  const cat=$("category").value;
+  pool=shuffle(BANK.filter(q=>cat==="all"||q.cat===cat));
+  const count=Math.min(settings.count,pool.length);
+  spares=pool.slice(count);
+  S=defaultState();
+  S.teams[0].name=n1;S.teams[1].name=n2;
+  S.total=count;S.duration=settings.time;S.remaining=settings.time;
+  S.phase="question";
+  loadQuestion(0);
+  $("setupCard").classList.add("hidden");
+  $("controlGame").classList.remove("hidden");
+  $("pointsTeam").innerHTML=S.teams.map((t,i)=>'<option value="'+i+'">'+esc(t.name)+'</option>').join("");
+  if(mode==="single")showQuestion();
+  update();
+}
+function loadQuestion(idx){
+  stopTimer();
+  S.idx=idx;S.turn=idx%2;S.q=makeQuestion(pool[idx]);
+  S.shown=false;S.revealed=false;S.selected=-1;S.hidden=[];
+  S.remaining=S.duration;S.message="";S.pointsEarned=0;S.phase="question";
+}
+function showQuestion(){
+  if(S.phase!=="question"||S.shown)return;
+  S.shown=true;startTimer();update();
+}
+function startTimer(){
+  stopTimer();
+  timerInt=setInterval(()=>{
+    if(S.revealed)return;
+    S.remaining=Math.max(0,Math.round((S.remaining-0.25)*100)/100);
+    if(S.remaining<=0){S.message="⏰ انتهى الوقت!";reveal(-1);return;}
+    update(false);
+  },250);
+}
+function stopTimer(){if(timerInt){clearInterval(timerInt);timerInt=null;}}
+function reveal(selected){
+  if(S.phase!=="question"||S.revealed)return;
+  stopTimer();
+  S.revealed=true;S.selected=selected;
+  const team=S.teams[S.turn];
+  team.answered++;
+  if(selected===S.q.correct){
+    team.correct++;
+    S.pointsEarned=100+Math.round(100*(S.remaining/S.duration));
+    team.score+=S.pointsEarned;
+    S.message="🎉 إجابة صحيحة! +"+S.pointsEarned+" نقطة لـ"+team.name;
+    confetti();
+  }else if(selected>=0){
+    S.message="❌ إجابة خاطئة يا "+team.name;
+  }else if(!S.message){
+    S.message="✅ الإجابة الصحيحة: "+S.q.options[S.q.correct];
+  }
+  update();
+}
+function nextQuestion(){
+  if(S.idx+1>=S.total){finish();return;}
+  loadQuestion(S.idx+1);
+  if(mode==="single")showQuestion();
+  update();
+}
+function finish(){
+  stopTimer();S.phase="final";S.shown=true;S.revealed=true;
+  S.message="";update();confetti(180);
+}
+function resetGame(){
+  stopTimer();S=defaultState();
+  $("setupCard").classList.remove("hidden");
+  $("controlGame").classList.add("hidden");
+  update();
+}
+function useLife(kind){
+  if(S.phase!=="question"||S.revealed||!S.shown)return;
+  const team=S.teams[S.turn];
+  if(!team.life[kind])return;
+  if(kind==="fifty"){
+    const wrong=shuffle([0,1,2,3].filter(i=>i!==S.q.correct));
+    S.hidden=wrong.slice(0,2);
+  }else if(kind==="time"){
+    S.remaining+=15;S.duration+=15;
+  }else if(kind==="swap"){
+    if(!spares.length)return;
+    S.q=makeQuestion(spares.shift());S.hidden=[];S.selected=-1;S.remaining=S.duration;
+  }
+  team.life[kind]=false;update();
+}
+function adjustPoints(sign){
+  const i=parseInt($("pointsTeam").value,10)||0;
+  const amt=Math.abs(parseInt($("pointsAmount").value,10)||100);
+  S.teams[i].score=Math.max(0,S.teams[i].score+sign*amt);
+  S.message=(sign>0?"➕ مُنحت ":"➖ خُصمت ")+amt+" نقطة "+(sign>0?"لـ":"من ")+S.teams[i].name;
+  update();
+}
+
+/* ---------- rendering ---------- */
+function scoreboardHTML(){
+  return '<div class="scoreboard">'+S.teams.map((t,i)=>
+    '<div class="team'+(S.phase==="question"&&S.turn===i?" turn":"")+'"><div class="tname">'+esc(t.name)+'</div><div class="tscore">'+t.score+'</div><span class="turn-tag">⭐ دوركم الآن</span></div>'
+  ).join('<div class="vs">ضد<br>⚔️</div>')+'</div>';
+}
+function stageHTML(presenter){
+  if(S.phase==="setup"){
+    return '<div class="waiting"><div class="big">🏆 استعدوا للمسابقة!</div><p class="tagline">سيظهر السؤال هنا عند بدء المقدم.</p></div>';
+  }
+  if(S.phase==="final"){
+    const[a,b]=S.teams;
+    const winner=a.score===b.score?"🤝 تعادل!":(a.score>b.score?a.name:b.name);
+    return scoreboardHTML()+'<div class="trophy">🏆</div><div class="winner">'+esc(winner)+'</div><p class="tagline">'+(a.score===b.score?"مباراة قوية من الفريقين!":"مبروك الفوز! 🎉")+'</p>'+
+      '<div class="final-grid">'+S.teams.map(t=>{
+        const acc=t.answered?Math.round(100*t.correct/t.answered):0;
+        return '<div class="team"><div class="tname">'+esc(t.name)+'</div><div class="tscore">'+t.score+'</div><p>إجابات صحيحة: '+t.correct+' من '+t.answered+' ('+acc+'٪)</p></div>';
+      }).join("")+'</div>';
+  }
+  const pct=S.total?Math.round(100*(S.idx)/S.total):0;
+  const tpct=S.duration?Math.max(0,Math.min(100,100*S.remaining/S.duration)):0;
+  let html=scoreboardHTML();
+  html+='<div class="meta"><span>السؤال '+(S.idx+1)+' من '+S.total+'</span><span>دور '+esc(S.teams[S.turn].name)+'</span></div>';
+  html+='<div class="progress"><div style="width:'+pct+'%"></div></div>';
+  html+='<div class="timer-row"><div class="timer-num'+(S.remaining<=5&&S.shown&&!S.revealed?" danger":"")+'">'+Math.ceil(S.remaining)+'</div><div class="timer-bar"><div style="width:'+tpct+'%"></div></div></div>';
+  if(!S.shown&&!presenter){
+    html+='<div class="waiting"><div class="big">🤔 استعدوا...</div><p class="tagline">السؤال القادم لفريق '+esc(S.teams[S.turn].name)+'</p></div>';
+    return html;
+  }
+  html+='<div class="qcard"><span class="qcat">'+esc(CATS[S.q.cat]||S.q.cat)+'</span><p class="qtext">'+esc(S.q.text)+'</p>'+(!S.shown?'<p class="tagline">👁️ معاينة المقدم — لم يُعرض على الجمهور بعد</p>':"")+'</div>';
+  html+='<div class="answers">'+S.q.options.map((o,i)=>{
+    let cls="answer";
+    if(S.hidden.includes(i))cls+=" hidden-opt";
+    if(S.revealed&&i===S.q.correct)cls+=" correct";
+    if(S.revealed&&i===S.selected&&i!==S.q.correct)cls+=" wrong";
+    if(presenter&&!S.revealed&&i===S.q.correct)cls+=" presenter-correct";
+    const mark=presenter&&!S.revealed&&i===S.q.correct?" ✓":"";
+    return '<button class="'+cls+'" data-opt="'+i+'" '+((!presenter||S.revealed||!S.shown)?"disabled":"")+'}><span class="letter">'+LETTERS[i]+'</span>'+esc(o)+mark+'</button>';
+  }).join("")+'</div>';
+  if(S.message)html+='<p class="feedback">'+esc(S.message)+'</p>';
+  return html;
+}
+function renderControl(){
+  $("controlStage").innerHTML=stageHTML(true);
+  $("controlStage").querySelectorAll("[data-opt]").forEach(b=>b.addEventListener("click",()=>reveal(parseInt(b.dataset.opt,10))));
+  const team=S.teams[S.turn];
+  $("showBtn").disabled=S.phase!=="question"||S.shown;
+  $("revealBtn").disabled=S.phase!=="question"||S.revealed||!S.shown;
+  $("nextBtn").disabled=S.phase==="setup";
+  $("nextBtn").textContent=S.idx+1>=S.total?"🏆 إظهار النتيجة":"⏭️ السؤال التالي";
+  $("lifeFifty").disabled=!team.life.fifty||!S.shown||S.revealed;
+  $("lifeTime").disabled=!team.life.time||!S.shown||S.revealed;
+  $("lifeSwap").disabled=!team.life.swap||!S.shown||S.revealed||!spares.length;
+}
+function renderDisplay(){
+  $("displayStage").innerHTML=stageHTML(false);
+  const key=S.phase+"-"+S.idx+"-"+S.revealed+"-"+S.selected;
+  if(key!==lastConfettiKey){
+    lastConfettiKey=key;
+    if(S.phase==="final")confetti(180);
+    else if(S.revealed&&S.selected===S.q.correct)confetti();
+  }
+}
+function update(shouldBroadcast=true){
+  if(!IS_DISPLAY)renderControl();
+  if(shouldBroadcast!==false||true)broadcast();
+}
+
+/* ---------- confetti ---------- */
+function confetti(n){
+  n=n||90;
+  const c=$("confetti"),ctx=c.getContext("2d");
+  c.width=innerWidth;c.height=innerHeight;
+  const colors=["#f5c542","#22c55e","#38bdf8","#f472b6","#fff8e6"];
+  const parts=Array.from({length:n},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height*.4,w:6+Math.random()*8,h:8+Math.random()*10,vy:2.5+Math.random()*3.5,vx:-1.5+Math.random()*3,r:Math.random()*Math.PI,vr:-.1+Math.random()*.2,col:colors[Math.floor(Math.random()*colors.length)]}));
+  const t0=performance.now();
+  (function frame(t){
+    ctx.clearRect(0,0,c.width,c.height);
+    parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.fillStyle=p.col;ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);ctx.restore();});
+    if(t-t0<2600)requestAnimationFrame(frame);else ctx.clearRect(0,0,c.width,c.height);
+  })(t0);
+}
+
+/* ---------- wiring ---------- */
+if(!IS_DISPLAY){
+  $("startBtn").addEventListener("click",startGame);
+  $("showBtn").addEventListener("click",showQuestion);
+  $("revealBtn").addEventListener("click",()=>reveal(-1));
+  $("nextBtn").addEventListener("click",nextQuestion);
+  $("resetBtn").addEventListener("click",resetGame);
+  $("lifeFifty").addEventListener("click",()=>useLife("fifty"));
+  $("lifeTime").addEventListener("click",()=>useLife("time"));
+  $("lifeSwap").addEventListener("click",()=>useLife("swap"));
+  $("addPointsBtn").addEventListener("click",()=>adjustPoints(1));
+  $("subPointsBtn").addEventListener("click",()=>adjustPoints(-1));
+  $("openDisplayBtn").addEventListener("click",()=>{
+    const url=location.href.split("#")[0]+"#display";
+    const w=window.open(url,"quizDisplay","width=1280,height=800");
+    if(!w)alert("المتصفح منع فتح النافذة. اسمح بالنوافذ المنبثقة ثم حاول مرة أخرى.");
+    else setTimeout(broadcast,600);
+  });
+  $("modeTwoBtn").addEventListener("click",()=>{
+    mode="two";$("modeTwoBtn").className="btn";$("modeSingleBtn").className="btn ghost";
+    $("subtitle").textContent="النسخة الاحترافية — نافذة تحكم للمقدم + نافذة عرض للجمهور";
+  });
+  $("modeSingleBtn").addEventListener("click",()=>{
+    mode="single";$("modeSingleBtn").className="btn";$("modeTwoBtn").className="btn ghost";
+    $("subtitle").textContent="وضع اللعب الفردي — كل شيء في نافذة واحدة";
+    if(S.phase==="question"&&!S.shown)showQuestion();
+  });
+  broadcast();
+}else{
+  renderDisplay();
+}
+</script>
+</body>
+</html>
