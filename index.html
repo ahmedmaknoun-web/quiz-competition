@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>برنامج المسابقات الاحترافي — نافذتان</title>
+<title>Pro Quiz Show — Two Windows</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--gold:#f5c542;--gold2:#ffdf8a;--bg:#0b0f1e;--panel:#141b33;--panel2:#1b2447;--text:#fff8e6;--muted:#c9c2a8;--green:#22c55e;--red:#ef4444;--blue:#38bdf8}
@@ -62,9 +62,9 @@ body.display .timer-num{font-size:clamp(56px,7vw,96px);min-width:120px}
 body.display .qtext{font-size:clamp(36px,5.2vw,72px)}
 .answers{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
 @media(max-width:640px){.answers{grid-template-columns:1fr}}
-.answer{padding:18px;border-radius:18px;border:2px solid rgba(245,197,66,.45);background:linear-gradient(180deg,#1e2952,#131b3a);color:var(--text);font-size:clamp(18px,4.4vw,24px);font-weight:800;cursor:pointer;font-family:inherit;text-align:right;transition:transform .12s,background .2s}
+.answer{padding:18px;border-radius:18px;border:2px solid rgba(245,197,66,.45);background:linear-gradient(180deg,#1e2952,#131b3a);color:var(--text);font-size:clamp(18px,4.4vw,24px);font-weight:800;cursor:pointer;font-family:inherit;text-align:start;transition:transform .12s,background .2s}
 body.display .answer{font-size:clamp(26px,3.6vw,46px);padding:28px;cursor:default}
-.answer .letter{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:var(--gold);color:#3a2703;margin-left:10px;font-weight:900}
+.answer .letter{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:var(--gold);color:#3a2703;margin-inline-end:10px;font-weight:900}
 .answer:hover{transform:translateY(-2px)}
 .answer.presenter-correct{outline:3px dashed var(--green);outline-offset:3px}
 .answer.correct{background:linear-gradient(180deg,#22c55e,#15803d);border-color:#86efac;color:#fff}
@@ -96,63 +96,64 @@ body.display .feedback{font-size:clamp(28px,4vw,52px)}
 <canvas id="confetti"></canvas>
 <div class="wrap">
   <div class="marquee" id="marquee"></div>
-  <h1 class="logo">🏆 برنامج المسابقات</h1>
-  <p class="tagline" id="subtitle">النسخة الاحترافية — نافذة تحكم للمقدم + نافذة عرض للجمهور</p>
+  <h1 class="logo" data-i18n="logo">🏆 Quiz Show</h1>
+  <p class="tagline" id="subtitle">Pro edition — presenter control window + audience display window</p>
 
   <!-- CONTROL / PLAY -->
   <main id="controlView">
     <div class="modebar">
-      <button class="btn" id="modeTwoBtn">🖥️ وضع النافذتين</button>
-      <button class="btn ghost" id="modeSingleBtn">🎮 وضع اللعب الفردي</button>
-      <button class="btn blue" id="openDisplayBtn">📺 فتح نافذة العرض</button>
+      <button class="btn" id="modeTwoBtn" data-i18n="modeTwo">🖥️ Two-window mode</button>
+      <button class="btn ghost" id="modeSingleBtn" data-i18n="modeSingle">🎮 Single-window play</button>
+      <button class="btn blue" id="openDisplayBtn" data-i18n="openDisplay">📺 Open display window</button>
+      <button class="btn ghost" id="langBtn" type="button">🌐 عربي</button>
     </div>
 
     <section class="card" id="setupCard">
       <div class="grid2">
-        <div><label>اسم الفريق الأول</label><input id="team1Name" value="الفريق الأول" maxlength="30"></div>
-        <div><label>اسم الفريق الثاني</label><input id="team2Name" value="الفريق الثاني" maxlength="30"></div>
+        <div><label data-i18n="team1Label">Team one name</label><input id="team1Name" value="Team One" maxlength="30"></div>
+        <div><label data-i18n="team2Label">Team two name</label><input id="team2Name" value="Team Two" maxlength="30"></div>
       </div>
-      <label>التصنيف</label>
+      <label data-i18n="category">Category</label>
       <select id="category">
-        <option value="all">كل التصنيفات</option>
-        <option value="general">معلومات عامة</option>
-        <option value="religion">دين</option>
-        <option value="sport">رياضة</option>
-        <option value="science">علوم</option>
-        <option value="history">تاريخ</option>
+        <option value="all" data-i18n="cat_all">All categories</option>
+        <option value="general" data-i18n="cat_general">General knowledge</option>
+        <option value="religion" data-i18n="cat_religion">Religion</option>
+        <option value="sport" data-i18n="cat_sport">Sport</option>
+        <option value="science" data-i18n="cat_science">Science</option>
+        <option value="history" data-i18n="cat_history">History</option>
       </select>
-      <label>عدد الأسئلة</label>
+      <label data-i18n="numQuestions">Number of questions</label>
       <div class="seg" id="countSeg"><button data-v="5">5</button><button data-v="10" class="sel">10</button><button data-v="15">15</button></div>
-      <label>وقت كل سؤال</label>
-      <div class="seg" id="timeSeg"><button data-v="15">15 ثانية</button><button data-v="30" class="sel">30 ثانية</button><button data-v="60">60 ثانية</button></div>
-      <div class="btnrow"><button class="btn green" id="startBtn">▶️ ابدأ</button></div>
-      <p class="status" id="syncStatus">افتح نافذة العرض على الشاشة الكبيرة، وتحكم من هنا.</p>
+      <label data-i18n="timePerQ">Time per question</label>
+      <div class="seg" id="timeSeg"><button data-v="15" data-i18n="sec15">15 seconds</button><button data-v="30" class="sel" data-i18n="sec30">30 seconds</button><button data-v="60" data-i18n="sec60">60 seconds</button></div>
+      <div class="btnrow"><button class="btn green" id="startBtn" data-i18n="start">▶️ Start</button></div>
+      <p class="status" id="syncStatus">Open the display window on the big screen, and control everything from here.</p>
     </section>
 
     <section id="controlGame" class="hidden">
       <div id="controlStage"></div>
       <div class="card" style="margin-top:16px">
-        <h3 style="margin:0 0 6px;color:var(--gold2)">🎛️ تحكم المقدم</h3>
+        <h3 style="margin:0 0 6px;color:var(--gold2)" data-i18n="presenterControls">🎛️ Presenter controls</h3>
         <div class="btnrow">
-          <button class="btn blue" id="showBtn">👁️ إظهار السؤال</button>
-          <button class="btn green" id="revealBtn">✅ إظهار الإجابة</button>
-          <button class="btn" id="nextBtn">⏭️ السؤال التالي</button>
-          <button class="btn red" id="resetBtn">🔄 إعادة</button>
+          <button class="btn blue" id="showBtn" data-i18n="showQ">👁️ Show question</button>
+          <button class="btn green" id="revealBtn" data-i18n="reveal">✅ Reveal answer</button>
+          <button class="btn" id="nextBtn">⏭️ Next question</button>
+          <button class="btn red" id="resetBtn" data-i18n="reset">🔄 Reset</button>
         </div>
         <div class="lifelines">
-          <button class="life" id="lifeFifty">✂️ حذف إجابتين 50/50</button>
-          <button class="life" id="lifeTime">⏰ وقت إضافي +15</button>
-          <button class="life" id="lifeSwap">🔄 تبديل السؤال</button>
+          <button class="life" id="lifeFifty" data-i18n="lifeFifty">✂️ Remove two answers (50/50)</button>
+          <button class="life" id="lifeTime" data-i18n="lifeTime">⏰ Extra time +15s</button>
+          <button class="life" id="lifeSwap" data-i18n="lifeSwap">🔄 Swap question</button>
         </div>
         <div class="points-tools">
-          <div><label>الفريق</label><select id="pointsTeam"></select></div>
-          <div><label>النقاط</label><input id="pointsAmount" type="number" value="100" min="10" step="10"></div>
+          <div><label data-i18n="team">Team</label><select id="pointsTeam"></select></div>
+          <div><label data-i18n="points">Points</label><input id="pointsAmount" type="number" value="100" min="10" step="10"></div>
         </div>
         <div class="btnrow">
-          <button class="btn green" id="addPointsBtn">➕ منح نقاط</button>
-          <button class="btn red" id="subPointsBtn">➖ خصم نقاط</button>
+          <button class="btn green" id="addPointsBtn" data-i18n="addPoints">➕ Award points</button>
+          <button class="btn red" id="subPointsBtn" data-i18n="subPoints">➖ Deduct points</button>
         </div>
-        <p class="status">الإجابة الصحيحة مميزة للمقدم بإطار أخضر متقطع. اضغط إجابة الفريق لتسجيلها ومنح نقاط السرعة.</p>
+        <p class="status" data-i18n="presenterHint">The correct answer is marked for the presenter with a dashed green outline. Click the team's answer to record it and award speed points.</p>
       </div>
     </section>
   </main>
@@ -163,63 +164,89 @@ body.display .feedback{font-size:clamp(28px,4vw,52px)}
 
 <script>
 "use strict";
-const CATS={general:"معلومات عامة",religion:"دين",sport:"رياضة",science:"علوم",history:"تاريخ"};
+const CATS={general:{en:"General knowledge",ar:"معلومات عامة"},religion:{en:"Religion",ar:"دين"},sport:{en:"Sport",ar:"رياضة"},science:{en:"Science",ar:"علوم"},history:{en:"History",ar:"تاريخ"}};
+const I18N={
+ en:{title:"Pro Quiz Show — Two Windows",logo:"🏆 Quiz Show",subtitleTwo:"Pro edition — presenter control window + audience display window",subtitleSingle:"Single-window play — everything in one window",subtitleDisplay:"Display screen — for the audience and projector",modeTwo:"🖥️ Two-window mode",modeSingle:"🎮 Single-window play",openDisplay:"📺 Open display window",team1Label:"Team one name",team2Label:"Team two name",team1Default:"Team One",team2Default:"Team Two",category:"Category",cat_all:"All categories",cat_general:"General knowledge",cat_religion:"Religion",cat_sport:"Sport",cat_science:"Science",cat_history:"History",numQuestions:"Number of questions",timePerQ:"Time per question",sec15:"15 seconds",sec30:"30 seconds",sec60:"60 seconds",start:"▶️ Start",syncHint:"Open the display window on the big screen, and control everything from here.",syncConnected:"✅ Display window connected and in sync.",presenterControls:"🎛️ Presenter controls",showQ:"👁️ Show question",reveal:"✅ Reveal answer",nextQ:"⏭️ Next question",showResult:"🏆 Show final result",reset:"🔄 Reset",lifeFifty:"✂️ Remove two answers (50/50)",lifeTime:"⏰ Extra time +15s",lifeSwap:"🔄 Swap question",team:"Team",points:"Points",addPoints:"➕ Award points",subPoints:"➖ Deduct points",presenterHint:"The correct answer is marked for the presenter with a dashed green outline. Click the team's answer to record it and award speed points.",popupBlocked:"The browser blocked the new window. Allow pop-ups, then try again.",yourTurn:"⭐ Your turn",vs:"VS",waitingTitle:"🏆 Get ready for the quiz!",waitingSub:"The question will appear here when the presenter starts.",draw:"🤝 It's a draw!",drawSub:"A great match from both teams!",winnerSub:"Congratulations on the win! 🎉",correctOf:"Correct answers: {c} of {a} ({p}%)",questionOf:"Question {i} of {n}",turnOf:"{name}'s turn",getReady:"🤔 Get ready...",nextFor:"The next question is for {name}",preview:"👁️ Presenter preview — not shown to the audience yet",timeout:"⏰ Time's up!",correctMsg:"🎉 Correct! +{p} points for {name}",wrongMsg:"❌ Wrong answer, {name}",answerMsg:"✅ The correct answer is: {a}",pointsAdded:"➕ Awarded {p} points to {name}",pointsRemoved:"➖ Deducted {p} points from {name}"},
+ ar:{title:"برنامج المسابقات الاحترافي — نافذتان",logo:"🏆 برنامج المسابقات",subtitleTwo:"النسخة الاحترافية — نافذة تحكم للمقدم + نافذة عرض للجمهور",subtitleSingle:"وضع اللعب الفردي — كل شيء في نافذة واحدة",subtitleDisplay:"شاشة العرض — للجمهور والبروجكتور",modeTwo:"🖥️ وضع النافذتين",modeSingle:"🎮 وضع اللعب الفردي",openDisplay:"📺 فتح نافذة العرض",team1Label:"اسم الفريق الأول",team2Label:"اسم الفريق الثاني",team1Default:"الفريق الأول",team2Default:"الفريق الثاني",category:"التصنيف",cat_all:"كل التصنيفات",cat_general:"معلومات عامة",cat_religion:"دين",cat_sport:"رياضة",cat_science:"علوم",cat_history:"تاريخ",numQuestions:"عدد الأسئلة",timePerQ:"وقت كل سؤال",sec15:"15 ثانية",sec30:"30 ثانية",sec60:"60 ثانية",start:"▶️ ابدأ",syncHint:"افتح نافذة العرض على الشاشة الكبيرة، وتحكم من هنا.",syncConnected:"✅ نافذة العرض متصلة ومتزامنة.",presenterControls:"🎛️ تحكم المقدم",showQ:"👁️ إظهار السؤال",reveal:"✅ إظهار الإجابة",nextQ:"⏭️ السؤال التالي",showResult:"🏆 إظهار النتيجة",reset:"🔄 إعادة",lifeFifty:"✂️ حذف إجابتين 50/50",lifeTime:"⏰ وقت إضافي +15",lifeSwap:"🔄 تبديل السؤال",team:"الفريق",points:"النقاط",addPoints:"➕ منح نقاط",subPoints:"➖ خصم نقاط",presenterHint:"الإجابة الصحيحة مميزة للمقدم بإطار أخضر متقطع. اضغط إجابة الفريق لتسجيلها ومنح نقاط السرعة.",popupBlocked:"المتصفح منع فتح النافذة. اسمح بالنوافذ المنبثقة ثم حاول مرة أخرى.",yourTurn:"⭐ دوركم الآن",vs:"ضد",waitingTitle:"🏆 استعدوا للمسابقة!",waitingSub:"سيظهر السؤال هنا عند بدء المقدم.",draw:"🤝 تعادل!",drawSub:"مباراة قوية من الفريقين!",winnerSub:"مبروك الفوز! 🎉",correctOf:"إجابات صحيحة: {c} من {a} ({p}٪)",questionOf:"السؤال {i} من {n}",turnOf:"دور {name}",getReady:"🤔 استعدوا...",nextFor:"السؤال القادم لفريق {name}",preview:"👁️ معاينة المقدم — لم يُعرض على الجمهور بعد",timeout:"⏰ انتهى الوقت!",correctMsg:"🎉 إجابة صحيحة! +{p} نقطة لـ{name}",wrongMsg:"❌ إجابة خاطئة يا {name}",answerMsg:"✅ الإجابة الصحيحة: {a}",pointsAdded:"➕ مُنحت {p} نقطة لـ{name}",pointsRemoved:"➖ خُصمت {p} نقطة من {name}"}
+};
+let LANG="en";
+try{const savedLang=localStorage.getItem("quizProLang");if(savedLang==="ar"||savedLang==="en")LANG=savedLang;}catch(e){}
+function t(key,vars){let str=(I18N[LANG]&&I18N[LANG][key])||I18N.en[key]||key;if(vars)for(const k in vars)str=str.split("{"+k+"}").join(String(vars[k]));return str;}
 const BANK=[
  // معلومات عامة
- {cat:"general",q:"ما هي عاصمة تونس؟",a:["تونس","صفاقس","سوسة","بنزرت"],c:0},
- {cat:"general",q:"كم عدد أيام السنة الكبيسة؟",a:["365","366","364","360"],c:1},
- {cat:"general",q:"ما هو أكبر محيط في العالم؟",a:["الأطلسي","الهندي","الهادئ","المتجمد الشمالي"],c:2},
- {cat:"general",q:"كم عدد ألوان قوس قزح؟",a:["5","6","8","7"],c:3},
- {cat:"general",q:"ما هي عملة اليابان؟",a:["اليوان","الين","الوون","الروبية"],c:1},
- {cat:"general",q:"ما هي أطول سلسلة جبال في العالم؟",a:["الهيمالايا","الألب","الأنديز","الأطلس"],c:2},
- {cat:"general",q:"كم عدد قارات العالم؟",a:["5","6","7","8"],c:2},
- {cat:"general",q:"ما هي أكبر دولة في العالم من حيث المساحة؟",a:["كندا","الصين","أمريكا","روسيا"],c:3},
+ {cat:"general",q:"ما هي عاصمة تونس؟",a:["تونس","صفاقس","سوسة","بنزرت"],c:0,qEn:"What is the capital of Tunisia?",aEn:["Tunis", "Sfax", "Sousse", "Bizerte"]},
+ {cat:"general",q:"كم عدد أيام السنة الكبيسة؟",a:["365","366","364","360"],c:1,qEn:"How many days are there in a leap year?",aEn:["365", "366", "364", "360"]},
+ {cat:"general",q:"ما هو أكبر محيط في العالم؟",a:["الأطلسي","الهندي","الهادئ","المتجمد الشمالي"],c:2,qEn:"What is the largest ocean in the world?",aEn:["Atlantic", "Indian", "Pacific", "Arctic"]},
+ {cat:"general",q:"كم عدد ألوان قوس قزح؟",a:["5","6","8","7"],c:3,qEn:"How many colours are there in a rainbow?",aEn:["5", "6", "8", "7"]},
+ {cat:"general",q:"ما هي عملة اليابان؟",a:["اليوان","الين","الوون","الروبية"],c:1,qEn:"What is the currency of Japan?",aEn:["Yuan", "Yen", "Won", "Rupee"]},
+ {cat:"general",q:"ما هي أطول سلسلة جبال في العالم؟",a:["الهيمالايا","الألب","الأنديز","الأطلس"],c:2,qEn:"What is the longest mountain range in the world?",aEn:["Himalayas", "Alps", "Andes", "Atlas"]},
+ {cat:"general",q:"كم عدد قارات العالم؟",a:["5","6","7","8"],c:2,qEn:"How many continents are there in the world?",aEn:["5", "6", "7", "8"]},
+ {cat:"general",q:"ما هي أكبر دولة في العالم من حيث المساحة؟",a:["كندا","الصين","أمريكا","روسيا"],c:3,qEn:"What is the largest country in the world by area?",aEn:["Canada", "China", "United States", "Russia"]},
  // دين
- {cat:"religion",q:"كم عدد سور القرآن الكريم؟",a:["110","114","120","99"],c:1},
- {cat:"religion",q:"ما هي أطول سورة في القرآن؟",a:["آل عمران","النساء","البقرة","المائدة"],c:2},
- {cat:"religion",q:"في أي شهر يصوم المسلمون؟",a:["شعبان","رمضان","محرم","ذو الحجة"],c:1},
- {cat:"religion",q:"كم عدد أركان الإسلام؟",a:["4","5","6","7"],c:1},
- {cat:"religion",q:"من هو أول الخلفاء الراشدين؟",a:["عمر بن الخطاب","عثمان بن عفان","أبو بكر الصديق","علي بن أبي طالب"],c:2},
- {cat:"religion",q:"ما هي أول سورة نزلت في القرآن؟",a:["الفاتحة","العلق","المدثر","يس"],c:1},
- {cat:"religion",q:"كم عدد أجزاء القرآن الكريم؟",a:["20","25","30","40"],c:2},
- {cat:"religion",q:"ما هي السورة التي تُسمى قلب القرآن؟",a:["الرحمن","يس","الكهف","الملك"],c:1},
+ {cat:"religion",q:"كم عدد سور القرآن الكريم؟",a:["110","114","120","99"],c:1,qEn:"How many surahs (chapters) are there in the Qur'an?",aEn:["110", "114", "120", "99"]},
+ {cat:"religion",q:"ما هي أطول سورة في القرآن؟",a:["آل عمران","النساء","البقرة","المائدة"],c:2,qEn:"What is the longest surah in the Qur'an?",aEn:["Aal-e-Imran", "An-Nisa", "Al-Baqarah", "Al-Ma'idah"]},
+ {cat:"religion",q:"في أي شهر يصوم المسلمون؟",a:["شعبان","رمضان","محرم","ذو الحجة"],c:1,qEn:"In which month do Muslims fast?",aEn:["Sha'ban", "Ramadan", "Muharram", "Dhu al-Hijjah"]},
+ {cat:"religion",q:"كم عدد أركان الإسلام؟",a:["4","5","6","7"],c:1,qEn:"How many pillars of Islam are there?",aEn:["4", "5", "6", "7"]},
+ {cat:"religion",q:"من هو أول الخلفاء الراشدين؟",a:["عمر بن الخطاب","عثمان بن عفان","أبو بكر الصديق","علي بن أبي طالب"],c:2,qEn:"Who was the first of the Rashidun caliphs?",aEn:["Umar ibn al-Khattab", "Uthman ibn Affan", "Abu Bakr as-Siddiq", "Ali ibn Abi Talib"]},
+ {cat:"religion",q:"ما هي أول سورة نزلت في القرآن؟",a:["الفاتحة","العلق","المدثر","يس"],c:1,qEn:"What was the first surah revealed in the Qur'an?",aEn:["Al-Fatiha", "Al-'Alaq", "Al-Muddaththir", "Ya-Sin"]},
+ {cat:"religion",q:"كم عدد أجزاء القرآن الكريم؟",a:["20","25","30","40"],c:2,qEn:"How many parts (juz) is the Qur'an divided into?",aEn:["20", "25", "30", "40"]},
+ {cat:"religion",q:"ما هي السورة التي تُسمى قلب القرآن؟",a:["الرحمن","يس","الكهف","الملك"],c:1,qEn:"Which surah is called the heart of the Qur'an?",aEn:["Ar-Rahman", "Ya-Sin", "Al-Kahf", "Al-Mulk"]},
  // رياضة
- {cat:"sport",q:"كم عدد لاعبي فريق كرة القدم داخل الملعب؟",a:["9","10","11","12"],c:2},
- {cat:"sport",q:"كل كم سنة تُقام كأس العالم لكرة القدم؟",a:["سنتان","3 سنوات","4 سنوات","5 سنوات"],c:2},
- {cat:"sport",q:"في أي رياضة تُستخدم كلمة «ضربة قاضية»؟",a:["التنس","الملاكمة","السباحة","الغولف"],c:1},
- {cat:"sport",q:"كم مدة مباراة كرة القدم الأصلية؟",a:["80 دقيقة","90 دقيقة","100 دقيقة","120 دقيقة"],c:1},
- {cat:"sport",q:"ما هي الرياضة الأكثر شعبية في العالم؟",a:["كرة السلة","التنس","كرة القدم","الكريكيت"],c:2},
- {cat:"sport",q:"كم عدد الحلقات في شعار الألعاب الأولمبية؟",a:["4","5","6","7"],c:1},
- {cat:"sport",q:"في أي لعبة يُسجَّل الهدف في سلة؟",a:["كرة اليد","الكرة الطائرة","كرة السلة","الهوكي"],c:2},
- {cat:"sport",q:"كم طول سباق الماراثون تقريبًا؟",a:["26 كم","32 كم","42 كم","50 كم"],c:2},
+ {cat:"sport",q:"كم عدد لاعبي فريق كرة القدم داخل الملعب؟",a:["9","10","11","12"],c:2,qEn:"How many players does a football (soccer) team have on the pitch?",aEn:["9", "10", "11", "12"]},
+ {cat:"sport",q:"كل كم سنة تُقام كأس العالم لكرة القدم؟",a:["سنتان","3 سنوات","4 سنوات","5 سنوات"],c:2,qEn:"How often is the FIFA World Cup held?",aEn:["Every 2 years", "Every 3 years", "Every 4 years", "Every 5 years"]},
+ {cat:"sport",q:"في أي رياضة تُستخدم كلمة «ضربة قاضية»؟",a:["التنس","الملاكمة","السباحة","الغولف"],c:1,qEn:"In which sport is the term “knockout” used?",aEn:["Tennis", "Boxing", "Swimming", "Golf"]},
+ {cat:"sport",q:"كم مدة مباراة كرة القدم الأصلية؟",a:["80 دقيقة","90 دقيقة","100 دقيقة","120 دقيقة"],c:1,qEn:"How long is a regulation football (soccer) match?",aEn:["80 minutes", "90 minutes", "100 minutes", "120 minutes"]},
+ {cat:"sport",q:"ما هي الرياضة الأكثر شعبية في العالم؟",a:["كرة السلة","التنس","كرة القدم","الكريكيت"],c:2,qEn:"What is the most popular sport in the world?",aEn:["Basketball", "Tennis", "Football (soccer)", "Cricket"]},
+ {cat:"sport",q:"كم عدد الحلقات في شعار الألعاب الأولمبية؟",a:["4","5","6","7"],c:1,qEn:"How many rings are there in the Olympic Games logo?",aEn:["4", "5", "6", "7"]},
+ {cat:"sport",q:"في أي لعبة يُسجَّل الهدف في سلة؟",a:["كرة اليد","الكرة الطائرة","كرة السلة","الهوكي"],c:2,qEn:"In which game is the goal scored in a hoop?",aEn:["Handball", "Volleyball", "Basketball", "Hockey"]},
+ {cat:"sport",q:"كم طول سباق الماراثون تقريبًا؟",a:["26 كم","32 كم","42 كم","50 كم"],c:2,qEn:"Approximately how long is a marathon?",aEn:["26 km", "32 km", "42 km", "50 km"]},
  // علوم
- {cat:"science",q:"ما هو الرمز الكيميائي للماء؟",a:["CO2","H2O","O2","NaCl"],c:1},
- {cat:"science",q:"ما هو أقرب كوكب إلى الشمس؟",a:["الزهرة","الأرض","عطارد","المريخ"],c:2},
- {cat:"science",q:"كم عدد عظام جسم الإنسان البالغ تقريبًا؟",a:["106","206","306","406"],c:1},
- {cat:"science",q:"ما الغاز الذي نتنفسه لنعيش؟",a:["ثاني أكسيد الكربون","النيتروجين","الأكسجين","الهيدروجين"],c:2},
- {cat:"science",q:"ما هي وحدة قياس القوة؟",a:["الجول","النيوتن","الواط","الأمبير"],c:1},
- {cat:"science",q:"ما هو أكبر كوكب في المجموعة الشمسية؟",a:["زحل","نبتون","المشتري","الأرض"],c:2},
- {cat:"science",q:"عند أي درجة حرارة يغلي الماء عند سطح البحر؟",a:["90°","95°","100°","120°"],c:2},
- {cat:"science",q:"ما هو العضو المسؤول عن ضخ الدم؟",a:["الكبد","الرئتان","القلب","الكليتان"],c:2},
+ {cat:"science",q:"ما هو الرمز الكيميائي للماء؟",a:["CO2","H2O","O2","NaCl"],c:1,qEn:"What is the chemical symbol for water?",aEn:["CO2", "H2O", "O2", "NaCl"]},
+ {cat:"science",q:"ما هو أقرب كوكب إلى الشمس؟",a:["الزهرة","الأرض","عطارد","المريخ"],c:2,qEn:"What is the closest planet to the Sun?",aEn:["Venus", "Earth", "Mercury", "Mars"]},
+ {cat:"science",q:"كم عدد عظام جسم الإنسان البالغ تقريبًا؟",a:["106","206","306","406"],c:1,qEn:"Approximately how many bones are there in an adult human body?",aEn:["106", "206", "306", "406"]},
+ {cat:"science",q:"ما الغاز الذي نتنفسه لنعيش؟",a:["ثاني أكسيد الكربون","النيتروجين","الأكسجين","الهيدروجين"],c:2,qEn:"Which gas do we breathe to live?",aEn:["Carbon dioxide", "Nitrogen", "Oxygen", "Hydrogen"]},
+ {cat:"science",q:"ما هي وحدة قياس القوة؟",a:["الجول","النيوتن","الواط","الأمبير"],c:1,qEn:"What is the unit of force?",aEn:["Joule", "Newton", "Watt", "Ampere"]},
+ {cat:"science",q:"ما هو أكبر كوكب في المجموعة الشمسية؟",a:["زحل","نبتون","المشتري","الأرض"],c:2,qEn:"What is the largest planet in the solar system?",aEn:["Saturn", "Neptune", "Jupiter", "Earth"]},
+ {cat:"science",q:"عند أي درجة حرارة يغلي الماء عند سطح البحر؟",a:["90°","95°","100°","120°"],c:2,qEn:"At what temperature does water boil at sea level?",aEn:["90°", "95°", "100°", "120°"]},
+ {cat:"science",q:"ما هو العضو المسؤول عن ضخ الدم؟",a:["الكبد","الرئتان","القلب","الكليتان"],c:2,qEn:"Which organ pumps blood around the body?",aEn:["Liver", "Lungs", "Heart", "Kidneys"]},
  // تاريخ
- {cat:"history",q:"في أي سنة استقلت تونس عن فرنسا؟",a:["1954","1956","1957","1960"],c:1},
- {cat:"history",q:"من بنى أهرامات الجيزة؟",a:["الرومان","الفراعنة","الإغريق","الفرس"],c:1},
- {cat:"history",q:"في أي عام انتهت الحرب العالمية الثانية؟",a:["1943","1944","1945","1947"],c:2},
- {cat:"history",q:"من هو أول من وصل إلى القمر؟",a:["يوري غاغارين","نيل أرمسترونغ","باز ألدرين","مايكل كولينز"],c:1},
- {cat:"history",q:"ما هي أقدم حضارة في بلاد الرافدين؟",a:["البابلية","الآشورية","السومرية","الأكدية"],c:2},
- {cat:"history",q:"في أي قرن عاش ابن خلدون؟",a:["12","13","14","15"],c:2},
- {cat:"history",q:"من قائد المسلمين في معركة حطين؟",a:["خالد بن الوليد","صلاح الدين الأيوبي","طارق بن زياد","عمرو بن العاص"],c:1},
- {cat:"history",q:"في أي سنة هبط الإنسان على القمر أول مرة؟",a:["1965","1969","1971","1975"],c:1}
+ {cat:"history",q:"في أي سنة استقلت تونس عن فرنسا؟",a:["1954","1956","1957","1960"],c:1,qEn:"In which year did Tunisia gain independence from France?",aEn:["1954", "1956", "1957", "1960"]},
+ {cat:"history",q:"من بنى أهرامات الجيزة؟",a:["الرومان","الفراعنة","الإغريق","الفرس"],c:1,qEn:"Who built the Pyramids of Giza?",aEn:["The Romans", "The pharaohs", "The Greeks", "The Persians"]},
+ {cat:"history",q:"في أي عام انتهت الحرب العالمية الثانية؟",a:["1943","1944","1945","1947"],c:2,qEn:"In which year did World War II end?",aEn:["1943", "1944", "1945", "1947"]},
+ {cat:"history",q:"من هو أول من وصل إلى القمر؟",a:["يوري غاغارين","نيل أرمسترونغ","باز ألدرين","مايكل كولينز"],c:1,qEn:"Who was the first person to reach the Moon?",aEn:["Yuri Gagarin", "Neil Armstrong", "Buzz Aldrin", "Michael Collins"]},
+ {cat:"history",q:"ما هي أقدم حضارة في بلاد الرافدين؟",a:["البابلية","الآشورية","السومرية","الأكدية"],c:2,qEn:"What was the oldest civilisation in Mesopotamia?",aEn:["Babylonian", "Assyrian", "Sumerian", "Akkadian"]},
+ {cat:"history",q:"في أي قرن عاش ابن خلدون؟",a:["12","13","14","15"],c:2,qEn:"In which century did Ibn Khaldun live?",aEn:["12th", "13th", "14th", "15th"]},
+ {cat:"history",q:"من قائد المسلمين في معركة حطين؟",a:["خالد بن الوليد","صلاح الدين الأيوبي","طارق بن زياد","عمرو بن العاص"],c:1,qEn:"Who led the Muslims at the Battle of Hattin?",aEn:["Khalid ibn al-Walid", "Saladin", "Tariq ibn Ziyad", "Amr ibn al-As"]},
+ {cat:"history",q:"في أي سنة هبط الإنسان على القمر أول مرة؟",a:["1965","1969","1971","1975"],c:1,qEn:"In which year did humans first land on the Moon?",aEn:["1965", "1969", "1971", "1975"]}
 ];
 const $=id=>document.getElementById(id);
-const LETTERS=["أ","ب","ج","د"];
+const LETTERS={en:["A","B","C","D"],ar:["أ","ب","ج","د"]};
 const IS_DISPLAY=location.hash==="#display";
 let mode="two"; // two | single
+let syncConnected=false;
 let settings={count:10,time:30};
 let pool=[],spares=[],timerInt=null,lastConfettiKey="";
 
-function defaultState(){return{phase:"setup",teams:[{name:"الفريق الأول",score:0,correct:0,answered:0,life:{fifty:true,time:true,swap:true}},{name:"الفريق الثاني",score:0,correct:0,answered:0,life:{fifty:true,time:true,swap:true}}],idx:0,total:0,turn:0,duration:30,remaining:30,q:null,shown:false,revealed:false,selected:-1,hidden:[],message:"",pointsEarned:0,ts:Date.now()};}
+function defaultState(){return{phase:"setup",lang:LANG,teams:[{name:t("team1Default"),score:0,correct:0,answered:0,life:{fifty:true,time:true,swap:true}},{name:t("team2Default"),score:0,correct:0,answered:0,life:{fifty:true,time:true,swap:true}}],idx:0,total:0,turn:0,duration:30,remaining:30,q:null,shown:false,revealed:false,selected:-1,hidden:[],message:"",msg:null,pointsEarned:0,ts:Date.now()};}
 let S=defaultState();
+function validState(x){
+  if(!x||typeof x!=="object"||!Array.isArray(x.teams)||x.teams.length!==2)return false;
+  if(!x.teams.every(t=>t&&typeof t.name==="string"&&Number.isFinite(t.score)&&Number.isFinite(t.correct)&&Number.isFinite(t.answered)&&t.life&&typeof t.life==="object"))return false;
+  if(!["setup","question","final"].includes(x.phase))return false;
+  if(x.turn!==0&&x.turn!==1)return false;
+  if(![x.idx,x.total,x.duration,x.remaining].every(Number.isFinite)||x.total<0||x.idx<0)return false;
+  if(!Array.isArray(x.hidden)||!x.hidden.every(i=>Number.isInteger(i)&&i>=0&&i<4))return false;
+  if(x.lang!==undefined&&x.lang!=="en"&&x.lang!=="ar")return false;
+  if(x.msg!==undefined&&x.msg!==null&&(typeof x.msg!=="object"||typeof x.msg.code!=="string"))return false;
+  if(x.phase==="question"){
+    const q=x.q;
+    if(!q||typeof q.text!=="string"||!Array.isArray(q.options)||q.options.length!==4||!q.options.every(o=>typeof o==="string"))return false;
+    if(q.textEn!==undefined&&typeof q.textEn!=="string")return false;
+    if(q.optionsEn!==undefined&&(!Array.isArray(q.optionsEn)||q.optionsEn.length!==4||!q.optionsEn.every(o=>typeof o==="string")))return false;
+    if(!Number.isInteger(q.correct)||q.correct<0||q.correct>3)return false;
+  }
+  return true;
+}
 
 /* ---------- sync ---------- */
 let bc=null;
@@ -234,20 +261,19 @@ if(IS_DISPLAY){
   document.body.classList.add("display");
   $("controlView").classList.add("hidden");
   $("displayView").classList.remove("hidden");
-  $("subtitle").textContent="شاشة العرض — للجمهور والبروجكتور";
-  try{const saved=localStorage.getItem("quizProState");if(saved)S=JSON.parse(saved);}catch(e){}
+  try{const saved=localStorage.getItem("quizProState");if(saved){const parsed=JSON.parse(saved);if(validState(parsed)){S=parsed;if(S.lang)LANG=S.lang;}}}catch(e){}
   if(bc){
     bc.onmessage=e=>{
-      if(e.data&&e.data.type==="state"){S=e.data.state;renderDisplay();}
+      if(e.data&&e.data.type==="state"&&validState(e.data.state)){S=e.data.state;if(S.lang&&S.lang!==LANG)applyLang(S.lang);else renderDisplay();}
     };
     try{bc.postMessage({type:"request"});}catch(e){}
   }
   window.addEventListener("storage",e=>{
-    if(e.key==="quizProState"&&e.newValue){try{S=JSON.parse(e.newValue);renderDisplay();}catch(err){}}
+    if(e.key==="quizProState"&&e.newValue){try{const parsed=JSON.parse(e.newValue);if(validState(parsed)){S=parsed;if(S.lang&&S.lang!==LANG)applyLang(S.lang);else renderDisplay();}}catch(err){}}
   });
 }else if(bc){
   bc.onmessage=e=>{
-    if(e.data&&e.data.type==="request"){broadcast();$("syncStatus").textContent="✅ نافذة العرض متصلة ومتزامنة.";}
+    if(e.data&&e.data.type==="request"){broadcast();syncConnected=true;$("syncStatus").textContent=t("syncConnected");}
   };
 }
 
@@ -259,14 +285,44 @@ segInit("countSeg","count");segInit("timeSeg","time");
 (function bulbs(){const m=$("marquee");for(let i=0;i<18;i++){const d=document.createElement("span");d.className="bulb";m.appendChild(d);}})();
 
 function makeQuestion(raw){
-  const opts=shuffle(raw.a.map((t,i)=>({t,ok:i===raw.c})));
-  return{cat:raw.cat,text:raw.q,options:opts.map(o=>o.t),correct:opts.findIndex(o=>o.ok)};
+  const order=shuffle([0,1,2,3]);
+  return{cat:raw.cat,text:raw.q,textEn:raw.qEn||raw.q,options:order.map(i=>raw.a[i]),optionsEn:order.map(i=>(raw.aEn||raw.a)[i]),correct:order.indexOf(raw.c)};
+}
+function qText(q){return LANG==="en"&&q.textEn?q.textEn:q.text;}
+function qOptions(q){return LANG==="en"&&q.optionsEn?q.optionsEn:q.options;}
+function msgText(){
+  if(S.msg){
+    const m=S.msg;
+    if(m.code==="timeout")return t("timeout");
+    if(m.code==="correct")return t("correctMsg",{p:m.points,name:m.team});
+    if(m.code==="wrong")return t("wrongMsg",{name:m.team});
+    if(m.code==="answer"&&S.q)return t("answerMsg",{a:qOptions(S.q)[S.q.correct]});
+    if(m.code==="pointsAdded")return t("pointsAdded",{p:m.points,name:m.team});
+    if(m.code==="pointsRemoved")return t("pointsRemoved",{p:m.points,name:m.team});
+  }
+  return S.message||"";
+}
+function applyLang(lang){
+  LANG=(lang==="ar")?"ar":"en";
+  try{localStorage.setItem("quizProLang",LANG);}catch(e){}
+  document.documentElement.lang=LANG;
+  document.documentElement.dir=LANG==="ar"?"rtl":"ltr";
+  document.title=t("title");
+  document.querySelectorAll("[data-i18n]").forEach(el=>{el.textContent=t(el.getAttribute("data-i18n"));});
+  const lb=$("langBtn");if(lb)lb.textContent=LANG==="en"?"🌐 عربي":"🌐 English";
+  $("subtitle").textContent=IS_DISPLAY?t("subtitleDisplay"):(mode==="single"?t("subtitleSingle"):t("subtitleTwo"));
+  const ss=$("syncStatus");if(ss)ss.textContent=syncConnected?t("syncConnected"):t("syncHint");
+  [["team1Name","team1Default"],["team2Name","team2Default"]].forEach(([id,key])=>{
+    const inp=$(id);if(inp&&(inp.value===I18N.en[key]||inp.value===I18N.ar[key]))inp.value=t(key);
+  });
+  S.lang=LANG;
+  if(IS_DISPLAY)renderDisplay();else if(S.phase!=="setup")renderControl();
 }
 
 /* ---------- game flow (control) ---------- */
 function startGame(){
-  const n1=($("team1Name").value||"").trim()||"الفريق الأول";
-  const n2=($("team2Name").value||"").trim()||"الفريق الثاني";
+  const n1=($("team1Name").value||"").trim()||t("team1Default");
+  const n2=($("team2Name").value||"").trim()||t("team2Default");
   const cat=$("category").value;
   pool=shuffle(BANK.filter(q=>cat==="all"||q.cat===cat));
   const count=Math.min(settings.count,pool.length);
@@ -278,7 +334,7 @@ function startGame(){
   loadQuestion(0);
   $("setupCard").classList.add("hidden");
   $("controlGame").classList.remove("hidden");
-  $("pointsTeam").innerHTML=S.teams.map((t,i)=>'<option value="'+i+'">'+esc(t.name)+'</option>').join("");
+  $("pointsTeam").innerHTML=S.teams.map((tm,i)=>'<option value="'+i+'">'+esc(tm.name)+'</option>').join("");
   if(mode==="single")showQuestion();
   update();
 }
@@ -286,7 +342,7 @@ function loadQuestion(idx){
   stopTimer();
   S.idx=idx;S.turn=idx%2;S.q=makeQuestion(pool[idx]);
   S.shown=false;S.revealed=false;S.selected=-1;S.hidden=[];
-  S.remaining=S.duration;S.message="";S.pointsEarned=0;S.phase="question";
+  S.remaining=S.duration;S.message="";S.msg=null;S.pointsEarned=0;S.phase="question";
 }
 function showQuestion(){
   if(S.phase!=="question"||S.shown)return;
@@ -297,13 +353,13 @@ function startTimer(){
   timerInt=setInterval(()=>{
     if(S.revealed)return;
     S.remaining=Math.max(0,Math.round((S.remaining-0.25)*100)/100);
-    if(S.remaining<=0){S.message="⏰ انتهى الوقت!";reveal(-1);return;}
+    if(S.remaining<=0){S.msg={code:"timeout"};reveal(-1);return;}
     update(false);
   },250);
 }
 function stopTimer(){if(timerInt){clearInterval(timerInt);timerInt=null;}}
 function reveal(selected){
-  if(S.phase!=="question"||S.revealed)return;
+  if(S.phase!=="question"||S.revealed||!S.shown||!S.q)return;
   stopTimer();
   S.revealed=true;S.selected=selected;
   const team=S.teams[S.turn];
@@ -312,12 +368,12 @@ function reveal(selected){
     team.correct++;
     S.pointsEarned=100+Math.round(100*(S.remaining/S.duration));
     team.score+=S.pointsEarned;
-    S.message="🎉 إجابة صحيحة! +"+S.pointsEarned+" نقطة لـ"+team.name;
+    S.msg={code:"correct",points:S.pointsEarned,team:team.name};
     confetti();
   }else if(selected>=0){
-    S.message="❌ إجابة خاطئة يا "+team.name;
-  }else if(!S.message){
-    S.message="✅ الإجابة الصحيحة: "+S.q.options[S.q.correct];
+    S.msg={code:"wrong",team:team.name};
+  }else if(!S.msg){
+    S.msg={code:"answer"};
   }
   update();
 }
@@ -329,7 +385,7 @@ function nextQuestion(){
 }
 function finish(){
   stopTimer();S.phase="final";S.shown=true;S.revealed=true;
-  S.message="";update();confetti(180);
+  S.message="";S.msg=null;update();confetti(180);
 }
 function resetGame(){
   stopTimer();S=defaultState();
@@ -353,53 +409,53 @@ function useLife(kind){
   team.life[kind]=false;update();
 }
 function adjustPoints(sign){
-  const i=parseInt($("pointsTeam").value,10)||0;
+  let i=parseInt($("pointsTeam").value,10);if(i!==0&&i!==1)i=0;
   const amt=Math.abs(parseInt($("pointsAmount").value,10)||100);
   S.teams[i].score=Math.max(0,S.teams[i].score+sign*amt);
-  S.message=(sign>0?"➕ مُنحت ":"➖ خُصمت ")+amt+" نقطة "+(sign>0?"لـ":"من ")+S.teams[i].name;
+  S.msg={code:sign>0?"pointsAdded":"pointsRemoved",points:amt,team:S.teams[i].name};
   update();
 }
 
 /* ---------- rendering ---------- */
 function scoreboardHTML(){
-  return '<div class="scoreboard">'+S.teams.map((t,i)=>
-    '<div class="team'+(S.phase==="question"&&S.turn===i?" turn":"")+'"><div class="tname">'+esc(t.name)+'</div><div class="tscore">'+t.score+'</div><span class="turn-tag">⭐ دوركم الآن</span></div>'
-  ).join('<div class="vs">ضد<br>⚔️</div>')+'</div>';
+  return '<div class="scoreboard">'+S.teams.map((tm,i)=>
+    '<div class="team'+(S.phase==="question"&&S.turn===i?" turn":"")+'"><div class="tname">'+esc(tm.name)+'</div><div class="tscore">'+tm.score+'</div><span class="turn-tag">'+esc(t("yourTurn"))+'</span></div>'
+  ).join('<div class="vs">'+esc(t("vs"))+'<br>⚔️</div>')+'</div>';
 }
 function stageHTML(presenter){
   if(S.phase==="setup"){
-    return '<div class="waiting"><div class="big">🏆 استعدوا للمسابقة!</div><p class="tagline">سيظهر السؤال هنا عند بدء المقدم.</p></div>';
+    return '<div class="waiting"><div class="big">'+esc(t("waitingTitle"))+'</div><p class="tagline">'+esc(t("waitingSub"))+'</p></div>';
   }
   if(S.phase==="final"){
     const[a,b]=S.teams;
-    const winner=a.score===b.score?"🤝 تعادل!":(a.score>b.score?a.name:b.name);
-    return scoreboardHTML()+'<div class="trophy">🏆</div><div class="winner">'+esc(winner)+'</div><p class="tagline">'+(a.score===b.score?"مباراة قوية من الفريقين!":"مبروك الفوز! 🎉")+'</p>'+
-      '<div class="final-grid">'+S.teams.map(t=>{
-        const acc=t.answered?Math.round(100*t.correct/t.answered):0;
-        return '<div class="team"><div class="tname">'+esc(t.name)+'</div><div class="tscore">'+t.score+'</div><p>إجابات صحيحة: '+t.correct+' من '+t.answered+' ('+acc+'٪)</p></div>';
+    const winner=a.score===b.score?t("draw"):(a.score>b.score?a.name:b.name);
+    return scoreboardHTML()+'<div class="trophy">🏆</div><div class="winner">'+esc(winner)+'</div><p class="tagline">'+esc(a.score===b.score?t("drawSub"):t("winnerSub"))+'</p>'+
+      '<div class="final-grid">'+S.teams.map(tm=>{
+        const acc=tm.answered?Math.round(100*tm.correct/tm.answered):0;
+        return '<div class="team"><div class="tname">'+esc(tm.name)+'</div><div class="tscore">'+tm.score+'</div><p>'+esc(t("correctOf",{c:tm.correct,a:tm.answered,p:acc}))+'</p></div>';
       }).join("")+'</div>';
   }
   const pct=S.total?Math.round(100*(S.idx)/S.total):0;
   const tpct=S.duration?Math.max(0,Math.min(100,100*S.remaining/S.duration)):0;
   let html=scoreboardHTML();
-  html+='<div class="meta"><span>السؤال '+(S.idx+1)+' من '+S.total+'</span><span>دور '+esc(S.teams[S.turn].name)+'</span></div>';
+  html+='<div class="meta"><span>'+esc(t("questionOf",{i:S.idx+1,n:S.total}))+'</span><span>'+esc(t("turnOf",{name:S.teams[S.turn].name}))+'</span></div>';
   html+='<div class="progress"><div style="width:'+pct+'%"></div></div>';
   html+='<div class="timer-row"><div class="timer-num'+(S.remaining<=5&&S.shown&&!S.revealed?" danger":"")+'">'+Math.ceil(S.remaining)+'</div><div class="timer-bar"><div style="width:'+tpct+'%"></div></div></div>';
   if(!S.shown&&!presenter){
-    html+='<div class="waiting"><div class="big">🤔 استعدوا...</div><p class="tagline">السؤال القادم لفريق '+esc(S.teams[S.turn].name)+'</p></div>';
+    html+='<div class="waiting"><div class="big">'+esc(t("getReady"))+'</div><p class="tagline">'+esc(t("nextFor",{name:S.teams[S.turn].name}))+'</p></div>';
     return html;
   }
-  html+='<div class="qcard"><span class="qcat">'+esc(CATS[S.q.cat]||S.q.cat)+'</span><p class="qtext">'+esc(S.q.text)+'</p>'+(!S.shown?'<p class="tagline">👁️ معاينة المقدم — لم يُعرض على الجمهور بعد</p>':"")+'</div>';
-  html+='<div class="answers">'+S.q.options.map((o,i)=>{
+  html+='<div class="qcard"><span class="qcat">'+esc((CATS[S.q.cat]&&CATS[S.q.cat][LANG])||S.q.cat)+'</span><p class="qtext">'+esc(qText(S.q))+'</p>'+(!S.shown?'<p class="tagline">'+esc(t("preview"))+'</p>':"")+'</div>';
+  html+='<div class="answers">'+qOptions(S.q).map((o,i)=>{
     let cls="answer";
     if(S.hidden.includes(i))cls+=" hidden-opt";
     if(S.revealed&&i===S.q.correct)cls+=" correct";
     if(S.revealed&&i===S.selected&&i!==S.q.correct)cls+=" wrong";
     if(presenter&&!S.revealed&&i===S.q.correct)cls+=" presenter-correct";
     const mark=presenter&&!S.revealed&&i===S.q.correct?" ✓":"";
-    return '<button class="'+cls+'" data-opt="'+i+'" '+((!presenter||S.revealed||!S.shown)?"disabled":"")+'}><span class="letter">'+LETTERS[i]+'</span>'+esc(o)+mark+'</button>';
+    return '<button class="'+cls+'" data-opt="'+i+'" '+((!presenter||S.revealed||!S.shown)?"disabled":"")+'}><span class="letter">'+LETTERS[LANG][i]+'</span>'+esc(o)+mark+'</button>';
   }).join("")+'</div>';
-  if(S.message)html+='<p class="feedback">'+esc(S.message)+'</p>';
+  const _msg=msgText();if(_msg)html+='<p class="feedback">'+esc(_msg)+'</p>';
   return html;
 }
 function renderControl(){
@@ -409,7 +465,7 @@ function renderControl(){
   $("showBtn").disabled=S.phase!=="question"||S.shown;
   $("revealBtn").disabled=S.phase!=="question"||S.revealed||!S.shown;
   $("nextBtn").disabled=S.phase==="setup";
-  $("nextBtn").textContent=S.idx+1>=S.total?"🏆 إظهار النتيجة":"⏭️ السؤال التالي";
+  $("nextBtn").textContent=S.idx+1>=S.total?t("showResult"):t("nextQ");
   $("lifeFifty").disabled=!team.life.fifty||!S.shown||S.revealed;
   $("lifeTime").disabled=!team.life.time||!S.shown||S.revealed;
   $("lifeSwap").disabled=!team.life.swap||!S.shown||S.revealed||!spares.length;
@@ -431,7 +487,7 @@ function update(shouldBroadcast=true){
 /* ---------- confetti ---------- */
 function confetti(n){
   n=n||90;
-  const c=$("confetti"),ctx=c.getContext("2d");
+  const c=$("confetti"),ctx=c.getContext("2d");if(!ctx)return;
   c.width=innerWidth;c.height=innerHeight;
   const colors=["#f5c542","#22c55e","#38bdf8","#f472b6","#fff8e6"];
   const parts=Array.from({length:n},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height*.4,w:6+Math.random()*8,h:8+Math.random()*10,vy:2.5+Math.random()*3.5,vx:-1.5+Math.random()*3,r:Math.random()*Math.PI,vr:-.1+Math.random()*.2,col:colors[Math.floor(Math.random()*colors.length)]}));
@@ -458,21 +514,23 @@ if(!IS_DISPLAY){
   $("openDisplayBtn").addEventListener("click",()=>{
     const url=location.href.split("#")[0]+"#display";
     const w=window.open(url,"quizDisplay","width=1280,height=800");
-    if(!w)alert("المتصفح منع فتح النافذة. اسمح بالنوافذ المنبثقة ثم حاول مرة أخرى.");
+    if(!w)alert(t("popupBlocked"));
     else setTimeout(broadcast,600);
   });
   $("modeTwoBtn").addEventListener("click",()=>{
     mode="two";$("modeTwoBtn").className="btn";$("modeSingleBtn").className="btn ghost";
-    $("subtitle").textContent="النسخة الاحترافية — نافذة تحكم للمقدم + نافذة عرض للجمهور";
+    $("subtitle").textContent=t("subtitleTwo");
   });
   $("modeSingleBtn").addEventListener("click",()=>{
     mode="single";$("modeSingleBtn").className="btn";$("modeTwoBtn").className="btn ghost";
-    $("subtitle").textContent="وضع اللعب الفردي — كل شيء في نافذة واحدة";
+    $("subtitle").textContent=t("subtitleSingle");
     if(S.phase==="question"&&!S.shown)showQuestion();
   });
+  $("langBtn").addEventListener("click",()=>{applyLang(LANG==="en"?"ar":"en");broadcast();});
+  applyLang(LANG);
   broadcast();
 }else{
-  renderDisplay();
+  applyLang(LANG);
 }
 </script>
 </body>

@@ -1,38 +1,38 @@
-# برنامج المسابقات الاحترافي — Quiz Competition Pro
+# Quiz Competition Pro
 
-برنامج مسابقات عربي تفاعلي بنظام **نافذتين**، من تصميم Ahmed Maknoun. يعمل في المتصفح دون إنترنت أو تثبيت.
+An interactive Arabic quiz program with a **two-window** system, designed by Ahmed Maknoun. It runs in the browser with no internet or installation.
 
-## نظام النافذتين (النسخة الاحترافية)
-- **نافذة التحكم (المقدم):** إعداد الفرق والتصنيف وعدد الأسئلة والمؤقت، معاينة السؤال والإجابة الصحيحة مميزة بإطار أخضر متقطع لا يراه الجمهور، وأزرار: ابدأ، إظهار السؤال، إظهار الإجابة، السؤال التالي، منح نقاط، خصم نقاط، إعادة، فتح نافذة العرض.
-- **نافذة العرض (الجمهور/البروجكتور):** شاشة كبيرة فيها نقاط الفريقين والمؤقت والسؤال والاختيارات الأربعة، إظهار الإجابة الصحيحة، وشاشة الفائز.
-- **المزامنة:** فورية بين النافذتين عبر BroadcastChannel مع localStorage كاحتياط.
-- **وضع اللعب الفردي:** كل شيء في نافذة واحدة للعائلة والهاتف.
+## The two-window system (pro version)
+- **Control window (presenter):** team setup, category, number of questions, and timer; question preview with the correct answer marked by a green dashed frame that the audience cannot see; and buttons: Start, Show question, Show answer, Next question, Award points, Deduct points, Reset, Open display window.
+- **Display window (audience/projector):** a large screen with both teams' scores, the timer, the question and four options, correct-answer reveal, and a winner screen.
+- **Sync:** instant between the two windows via BroadcastChannel, with localStorage as a backup.
+- **Single-window play mode:** everything in one window for family and phone use.
 
-## المميزات
-- فريقان يتناوبان، لوحة نقاط، مؤقت مع شريط وتنبيه آخر 5 ثوانٍ
-- 40 سؤالًا عربيًا: معلومات عامة، دين، رياضة، علوم، تاريخ
-- نقاط سرعة: 100 + مكافأة حتى 100 حسب الوقت المتبقي
-- وسائل مساعدة لكل فريق: حذف إجابتين 50/50، وقت إضافي +15، تبديل سؤال
-- منح/خصم نقاط يدويًا من المقدم لأي فريق وبأي مقدار
-- كونفيتي عند الإجابة الصحيحة والفوز، تصميم عربي RTL ذهبي متجاوب
+## Features
+- Two alternating teams, scoreboard, timer with a bar and an alert in the last 5 seconds
+- 40 Arabic questions: general knowledge, religion, sports, science, history
+- Speed points: 100 + a bonus of up to 100 depending on the remaining time
+- Lifelines for each team: remove two answers (50/50), extra time +15, swap question
+- Manual award/deduct points by the presenter, for any team and any amount
+- Confetti on correct answers and winning, responsive gold Arabic RTL design
 
-## التشغيل
-1. افتح `index.html` في المتصفح (هذه نافذة التحكم).
-2. اضغط **فتح نافذة العرض** واسحبها لشاشة البروجكتور/التلفاز.
-3. اضبط الفرق والأسئلة ثم **ابدأ**، وتحكم في إظهار السؤال والإجابة من نافذة التحكم.
-- النسخة الأساسية بنافذة واحدة محفوظة في `index-basic.html`.
+## How to run
+1. Open `index.html` in the browser (this is the control window).
+2. Press **Open display window** and drag it to the projector/TV screen.
+3. Set up the teams and questions, then press **Start**, and control showing the question and answer from the control window.
+- The basic single-window version is kept in `index-basic.html`.
 
-## التخصيص للعميل
-اسم المسابقة والشعار والألوان، أسئلة العميل الخاصة، تصنيفات إضافية، أصوات ومؤثرات، عدد فرق أكبر.
+## Customizing for the client
+Competition name, logo, and colors; the client's own questions; extra categories; sounds and effects; a larger number of teams.
 
-## أسعار البيع المقترحة (Khamsat)
-- **الأساسية (نافذة واحدة): 15$** — فريقان، مؤقت، نقاط، وسائل مساعدة.
-- **الاحترافية (نافذتان: تحكم + عرض): 50$** — للمقدم والبروجكتور مع منح/خصم نقاط يدوي.
-  - ملاحظة: المنافس يبيع تطويرة النافذتين بـ +200$ فوق 25$؛ سعرنا 50$ كاملًا يجذب أول العملاء والتقييمات، ثم يُرفع تدريجيًا.
-- إضافات: أسئلة مخصصة +5$، شعار وألوان خاصة +5$، تصنيفات إضافية +10$، أصوات ومؤثرات +10$.
-- مدة التسليم: يومان.
+## Suggested selling prices (Khamsat)
+- **Basic (single window): $15** — two teams, timer, points, lifelines.
+- **Pro (two windows: control + display): $70** — for the presenter and projector, with manual award/deduct points.
+  - Note: a competitor sells the two-window upgrade for +$200 on top of $25; our price is $70 complete versus $225 at the competitor.
+- Add-ons: custom questions +$5, custom logo and colors +$10, extra categories +$10, sounds and effects +$10.
+- Delivery time: 2 days.
 
-## نص خدمة Khamsat المقترح
-العنوان: سأصمم لك برنامج مسابقات عربي احترافي بنافذتين للمقدم وشاشة العرض
+## Suggested Khamsat service listing
+**Title:** I will design a professional Arabic two-window quiz program for the presenter and display screen
 
-الوصف: برنامج مسابقات للمدارس والفعاليات والمسابقات العائلية: نافذة تحكم للمقدم يرى فيها الإجابة الصحيحة ويتحكم في إظهار السؤال والإجابة والنقاط، ونافذة عرض كبيرة للجمهور والبروجكتور متزامنة لحظيًا. فريقان، 40 سؤالًا عربيًا في خمسة تصنيفات، مؤقت ونقاط سرعة، وسائل مساعدة، وشاشة فائز. أخصص الأسئلة والألوان والاسم حسب طلبك، ويعمل على الهاتف والحاسوب دون تثبيت.
+**Description:** A quiz program for schools, events, and family competitions: a presenter control window where the correct answer is visible and showing the question, answer, and points is controlled, plus a large audience/projector display window synced in real time. Two teams, 40 Arabic questions in five categories, timer and speed points, lifelines, and a winner screen. I customize the questions, colors, and name to your request, and it works on phone and desktop with no installation.
